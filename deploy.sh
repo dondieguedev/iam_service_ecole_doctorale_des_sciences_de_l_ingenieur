@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_DIR="/home/ubuntu/projets/ED_SDI/iam_service"
-DOMAIN="iam-ed-sdi.ujam54.com"
+DOMAIN="iam-ed-sdi.epac-uac-optica-chapter.bj"
 
 cd "$APP_DIR"
 
