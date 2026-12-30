@@ -37,7 +37,7 @@
 <body>
     <div class="card">
         <div class="brand">
-            <img src="https://service-attestation-ed-sdi.epac-uac-optica-chapter.bj/logo-edsi.png" alt="ED-SDI">
+            <img src="/logo-edsi.png" alt="ED-SDI">
             <div class="brand-text">
                 <p>ED-SDI</p>
                 <p>IAM Service</p>
