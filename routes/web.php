@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MembreController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UtilisateurController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,10 @@ Route::middleware('guest')->group(function () {
 Route::post('deconnexion', [LoginController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
+
+// Invitation membres (page publique, sans auth)
+Route::get('membres/accepter/{token}', [MembreController::class, 'accepterForm'])->name('membres.invitation');
+Route::post('membres/accepter/{token}', [MembreController::class, 'accepter'])->name('membres.accepter');
 
 // Zone protegee — admin IAM uniquement
 Route::middleware(['auth', 'iam.admin', 'iam.notblocked'])->group(function () {
@@ -36,4 +41,10 @@ Route::middleware(['auth', 'iam.admin', 'iam.notblocked'])->group(function () {
     Route::post('utilisateurs/{utilisateur}/bloquer', [UtilisateurController::class, 'bloquer'])->name('utilisateurs.bloquer');
     Route::post('utilisateurs/{utilisateur}/debloquer', [UtilisateurController::class, 'debloquer'])->name('utilisateurs.debloquer');
     Route::post('utilisateurs/{utilisateur}/renvoyer-activation', [UtilisateurController::class, 'renvoyerActivation'])->name('utilisateurs.activation.resend');
+
+    // Membres du site vitrine
+    Route::get('membres', [MembreController::class, 'index'])->name('membres.index');
+    Route::post('membres/inviter', [MembreController::class, 'inviter'])->name('membres.inviter');
+    Route::put('membres/{membre}', [MembreController::class, 'update'])->name('membres.update');
+    Route::delete('membres/{membre}', [MembreController::class, 'destroy'])->name('membres.destroy');
 });

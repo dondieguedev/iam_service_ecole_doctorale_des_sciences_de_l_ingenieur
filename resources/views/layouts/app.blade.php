@@ -154,6 +154,10 @@
                class="nav-link {{ request()->routeIs('roles.*') ? 'active' : '' }}">
                 Roles
             </a>
+            <a href="{{ route('membres.index') }}"
+               class="nav-link {{ request()->routeIs('membres.*') ? 'active' : '' }}">
+                Membres
+            </a>
         </div>
 
         <div class="nav-user">
