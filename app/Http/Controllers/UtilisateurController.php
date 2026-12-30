@@ -159,7 +159,25 @@ class UtilisateurController extends Controller
         ])->save();
 
         $roleLabel = IamRole::where('slug', $user->role)->value('nom') ?? ucfirst($user->role ?? '');
-        $user->notify(new AccountActivationNotification($code, $roleLabel));
+        $activationUrl = config('app.url') . '/activer-compte';
+
+        $sujet   = 'Activation de votre compte - ED-SDI Attestation Service';
+        $contenu = "Bonjour {$user->name},\n\nUn administrateur vous a attribue le role {$roleLabel}.\n\nVotre code d'activation : {$code}\n\nActivez votre compte ici : {$activationUrl}\n\nCe code expire dans 48 heures.";
+
+        // Envoyer via contact_service (respecte la config canaux)
+        try {
+            app(\App\Services\ContactNotificationService::class)->envoyer(
+                serviceSlug: 'iam_service',
+                email: $user->email,
+                whatsapp: $user->whatsapp,
+                sujet: $sujet,
+                contenu: $contenu,
+                userId: $user->id
+            );
+        } catch (\Exception $e) {
+            // Fallback direct
+            $user->notify(new \App\Notifications\AccountActivationNotification($code, $roleLabel));
+        }
 
         return $code;
     }
